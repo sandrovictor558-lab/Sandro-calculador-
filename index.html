@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandro Calculador</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Caixa principal */
+.calculator {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.title {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* Tela */
+#display {
+    width: 100%;
+    height: 50px;
+    font-size: 20px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Botões */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #1e90ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00bfff;
+}
+
+/* Conversor */
+.converter {
+    margin-top: 15px;
+}
+
+select, input {
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="title">🔥 Sandro Calculador</div>
+
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('/')">÷</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('*')">×</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('-')">−</button>
+
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button onclick="calc()">=</button>
+        <button onclick="add('+')">+</button>
+
+        <button onclick="sqrt()">√</button>
+        <button onclick="square()">x²</button>
+        <button onclick="sin()">sin</button>
+        <button onclick="cos()">cos</button>
+
+        <button onclick="tan()">tan</button>
+        <button onclick="log()">log</button>
+        <button onclick="clearDisplay()">C</button>
+    </div>
+
+    <!-- Conversor -->
+    <div class="converter">
+        <h3>Conversor</h3>
+
+        <input type="number" id="value" placeholder="Digite valor">
+
+        <select id="type">
+            <option value="cToF">Celsius → Fahrenheit</option>
+            <option value="fToC">Fahrenheit → Celsius</option>
+            <option value="kzToUsd">Kwanza → USD</option>
+            <option value="usdToKz">USD → Kwanza</option>
+        </select>
+
+        <button onclick="convert()">Converter</button>
+        <input type="text" id="result" readonly>
+    </div>
+</div>
+
+<script>
+function add(value) {
+    document.getElementById("display").value += value;
+}
+
+function calc() {
+    let exp = document.getElementById("display").value;
+    document.getElementById("display").value = eval(exp);
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+
+function sqrt() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = Math.sqrt(val);
+}
+
+function square() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = val * val;
+}
+
+function sin() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = Math.sin(val);
+}
+
+function cos() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = Math.cos(val);
+}
+
+function tan() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = Math.tan(val);
+}
+
+function log() {
+    let val = document.getElementById("display").value;
+    document.getElementById("display").value = Math.log10(val);
+}
+
+function convert() {
+    let value = parseFloat(document.getElementById("value").value);
+    let type = document.getElementById("type").value;
+    let result = 0;
+
+    switch(type) {
+        case "cToF":
+            result = (value * 9/5) + 32;
+            break;
+        case "fToC":
+            result = (value - 32) * 5/9;
+            break;
+        case "kzToUsd":
+            result = value / 850;
+            break;
+        case "usdToKz":
+            result = value * 850;
+            break;
+    }
+
+    document.getElementById("result").value = result.toFixed(2);
+}
+</script>
+
+</body>
+</html>
